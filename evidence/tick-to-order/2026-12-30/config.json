@@ -1,0 +1,24 @@
+{
+  "iterations": 100000,
+  "warmup": 10000,
+  "targets_ns": {
+    "p50": 2000,
+    "p99_9": 20000
+  },
+  "boundary": "CLOCK_MONOTONIC / mach_absolute_time before the wire decode to after the order encode of one tick",
+  "build": {
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "flags": [
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O2",
+      "-pthread",
+      "-isysroot",
+      "MacOSX.sdk"
+    ],
+    "sources": {
+      "benchmarks/tick_to_order_probe.c": "471bf8c0fea69172d84bd75dbc1890c0a313085c099608cf75fc7b2934a2a496"
+    },
+    "executable_sha256": "69588a004139704fdae155743e0dd060becb4d147a9be825ad8b6d3b195cf59c"
+  }
+}

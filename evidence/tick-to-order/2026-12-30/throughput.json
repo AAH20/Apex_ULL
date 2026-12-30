@@ -1,0 +1,8 @@
+{
+  "elapsed_ns": 3151291,
+  "completed_count": 100000,
+  "population": "single-tick decode-to-order-encode software paths",
+  "amortised_mean_ns": 31.51291,
+  "accepted_orders": 100000,
+  "rejected_orders": 0
+}

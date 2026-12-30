@@ -1,0 +1,7 @@
+{
+  "name": "mach_absolute_time",
+  "declared_resolution_ns": 42,
+  "calibrated_uncertainty_ns": null,
+  "read_overhead_ns_p50": 0,
+  "read_overhead_ns_mean": 16
+}

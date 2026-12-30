@@ -1,0 +1,12 @@
+{
+  "os": "Darwin",
+  "os_version": "27.0.0",
+  "architecture": "arm64",
+  "cpu": "Apple M3",
+  "logical_cpus": 8,
+  "nic": "not used",
+  "affinity": "not pinned",
+  "power_policy": "not controlled",
+  "timer_overhead_ns_p50": 0,
+  "timer_overhead_ns_mean": 16
+}

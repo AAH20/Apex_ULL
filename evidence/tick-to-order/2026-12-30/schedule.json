@@ -1,0 +1,6 @@
+{
+  "mode": "closed_loop_sequential",
+  "warmup": 10000,
+  "measurement_iterations": 100000,
+  "per_iteration_ticks": 1
+}

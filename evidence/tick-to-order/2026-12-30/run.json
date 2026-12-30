@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "apex-ull-tick-to-order-20261230T194511083266Z",
+  "status": "valid",
+  "claim_kind": "measured",
+  "provenance": {
+    "repository_url": "https://github.com/AAH20/Apex_ULL",
+    "commit": "efebdc18621290c5a2cbba362a527b5596615b09",
+    "dirty": false,
+    "config_sha256": "adb643a464db2d9b6f8a46a480e492440e7e9030c9d0f6b5260e72bedd1e1725",
+    "recorded_at": "2026-12-30T19:45:11.083565+00:00",
+    "sources": []
+  },
+  "workload": {
+    "id": "apex.ull.tick_to_order.software_path",
+    "version": "0.1.0",
+    "kind": "open",
+    "spec_sha256": "9f282adaa6663c7c707923de61f77d9bb6ce75c84d3f03e5d2f3f2d2de7fbdb6",
+    "input_sha256": "2aa3963d58391b1005841645040a769b5e64038553462d093ed0a6789fc469de",
+    "rights": "public_redistributable",
+    "semantics": "CLOCK_MONOTONIC before tick decode to after order encode",
+    "frame_integrity_policy": "not_applicable"
+  },
+  "platform": {
+    "inventory_artifact": "inventory",
+    "implementation_artifact": "build",
+    "transport_backend": "in_memory",
+    "backend_status": "simulated"
+  },
+  "evidence": {
+    "implementation": "software",
+    "environment": "cpu",
+    "validation": "none",
+    "validation_receipt": null
+  },
+  "measurement": {
+    "method": "software_clock",
+    "start_boundary": "before the 24-byte wire tick decode",
+    "stop_boundary": "after the 20-byte order encode",
+    "clock_artifact": "clock",
+    "calibration_artifact": null,
+    "resolution_ns": 42,
+    "uncertainty_artifact": null,
+    "warmup_policy": "exclude first 10000 iterations",
+    "sampling_policy": "all measured iterations in chronological order; nearest-rank quantiles",
+    "sample_count": 100000
+  },
+  "traffic": {
+    "schedule_artifact": "schedule",
+    "offered_count": 100000,
+    "accepted_count": 100000,
+    "completed_count": 100000,
+    "rejected_count": 0,
+    "dropped_count": 0,
+    "duplicate_output_count": 0,
+    "wrong_output_count": 0,
+    "unresolved_count": 0,
+    "orders_accepted": 100000,
+    "orders_rejected": 0
+  },
+  "metrics": [
+    {
+      "id": "tick_to_order.p50",
+      "value": 0,
+      "unit": "ns",
+      "statistic": "p50",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "lower"
+    },
+    {
+      "id": "tick_to_order.p99",
+      "value": 42,
+      "unit": "ns",
+      "statistic": "p99",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "lower"
+    },
+    {
+      "id": "tick_to_order.p99.9",
+      "value": 42,
+      "unit": "ns",
+      "statistic": "p99.9",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "lower"
+    },
+    {
+      "id": "tick_to_order.p99.99",
+      "value": 125,
+      "unit": "ns",
+      "statistic": "p99.99",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "lower"
+    },
+    {
+      "id": "tick_to_order.rate",
+      "value": 31733026.24226071,
+      "unit": "events/s",
+      "statistic": "rate",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "higher"
+    },
+    {
+      "id": "tick_to_order.amortised_mean",
+      "value": 31.51291,
+      "unit": "ns",
+      "statistic": "mean",
+      "population": "single-tick decode-to-order-encode software paths",
+      "direction": "lower"
+    },
+    {
+      "id": "clock.read_overhead.mean",
+      "value": 16,
+      "unit": "ns",
+      "statistic": "mean",
+      "population": "two back-to-back clock reads with nothing between them",
+      "direction": "lower"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "config",
+      "role": "configuration",
+      "location": "config.json",
+      "sha256": "adb643a464db2d9b6f8a46a480e492440e7e9030c9d0f6b5260e72bedd1e1725",
+      "visibility": "public"
+    },
+    {
+      "id": "workload",
+      "role": "configuration",
+      "location": "workload.json",
+      "sha256": "9f282adaa6663c7c707923de61f77d9bb6ce75c84d3f03e5d2f3f2d2de7fbdb6",
+      "visibility": "public"
+    },
+    {
+      "id": "input",
+      "role": "configuration",
+      "location": "input.json",
+      "sha256": "2aa3963d58391b1005841645040a769b5e64038553462d093ed0a6789fc469de",
+      "visibility": "public"
+    },
+    {
+      "id": "inventory",
+      "role": "platform_inventory",
+      "location": "inventory.json",
+      "sha256": "af909478d50872574328584c92bf7309db053b7d43bd51142ad9b5accb80f61c",
+      "visibility": "public"
+    },
+    {
+      "id": "build",
+      "role": "implementation",
+      "location": "build.json",
+      "sha256": "8a3ee062b9ad835d46b2b36dbbeaa963d80b68bdfe469e565ec087056f7a7e99",
+      "visibility": "public"
+    },
+    {
+      "id": "clock",
+      "role": "configuration",
+      "location": "clock.json",
+      "sha256": "69bb21f986a48ffaa107699f0a51e36ed009f674bd18d42418430b29656ec911",
+      "visibility": "public"
+    },
+    {
+      "id": "schedule",
+      "role": "configuration",
+      "location": "schedule.json",
+      "sha256": "30bd1211109c8df896e17612b2e7ed32da05b2d3a0f85bfbf049c886e254b66d",
+      "visibility": "public"
+    },
+    {
+      "id": "samples",
+      "role": "chronological_latency_samples_ns",
+      "location": "samples.json",
+      "sha256": "c4a9e42361948fac3a490fb8f5cfb9c6533a053a9a109a24c4a73bf012028259",
+      "visibility": "public"
+    },
+    {
+      "id": "throughput",
+      "role": "throughput_accounting",
+      "location": "throughput.json",
+      "sha256": "2c70a27da1669d10dada218b3ca55d048faafb890145b5ff8081eeef7cc83a83",
+      "visibility": "public"
+    }
+  ],
+  "limitations": [
+    "In-memory software path only: no NIC, no kernel bypass and no tick-to-trade measurement.",
+    "The tick stream is a deterministic synthetic 256-record pool, not a licensed feed or replay.",
+    "Timer, loop and checksum overhead are included; CPU placement and power policy are uncontrolled.",
+    "Declared clock resolution is not calibrated uncertainty; finite samples do not establish a global latency bound.",
+    "Where a sample is below the clock resolution it reads as the resolution step, so quantiles at or below that step are upper bounds.",
+    "Build recipe and binary digest are retained; binary replay requires rebuilding the identified source and toolchain.",
+    "No independent validation or official STAC execution."
+  ]
+}

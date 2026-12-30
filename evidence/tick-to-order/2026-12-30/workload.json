@@ -1,0 +1,8 @@
+{
+  "id": "apex.ull.tick_to_order.software_path",
+  "version": "0.1.0",
+  "boundary": "CLOCK_MONOTONIC before tick decode to after order encode",
+  "path": "decode 24-byte wire tick -> top-of-book update -> size-weighted imbalance signal -> pre-trade risk (kill switch, collar, size cap, notional cap, position limit) -> encode 20-byte order",
+  "stream": "deterministic synthetic tick pool of 256 records seeded 0x4150504558554c4c",
+  "payload": "wire-ordered 24-byte tick records held in memory"
+}
