@@ -14,8 +14,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python scripts/export_atlas_run.py --output output/native-host --iterations 10000 --warmup 1000
+      - run: python scripts/export_tick_to_order.py --output output/tick-to-order --iterations 100000 --warmup 10000
       - uses: actions/upload-artifact@v4
         with:
           name: native-host-evidence
-          path: output/native-host/
+          path: output/
           if-no-files-found: error

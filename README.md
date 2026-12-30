@@ -53,6 +53,15 @@ The exporter compiles and executes an actual C SPSC probe. It retains chronologi
 
 Receive timestamps qualify for feed latency statistics only when the caller explicitly declares their shared `steady_clock` nanosecond epoch. Zero/unavailable timestamps do not become latency samples. Declared clock resolution is separate from calibrated uncertainty.
 
+### Tick-to-order path probe
+
+```bash
+python scripts/export_tick_to_order.py --output evidence/tick-to-order/2026-12-30 \
+  --iterations 100000 --warmup 10000
+```
+
+The exporter compiles `benchmarks/tick_to_order_probe.c` and times one in-memory software path per iteration: decode a 24-byte wire-ordered tick, update the instrument's top of book, compute a size-weighted imbalance signal, run the pre-trade risk checks (kill switch, price collar, size cap, notional cap, position limit) and encode a 20-byte order. The committed run is under `evidence/tick-to-order/2026-12-30/`; its `run.json` keeps the quantiles, the clock resolution, the timer read overhead and the limitations. It is a software-path measurement on one host: there is no NIC, no kernel bypass and no tick-to-trade claim. The declared targets for this path are p50 <= 2,000 ns and p99.9 <= 20,000 ns; where a sample is below the clock resolution it reads as the resolution step, so quantiles at or below that step are upper bounds.
+
 ## Benchmark claims
 
 The historical [synthetic examples directory](benchmarks/stac/README.md) is not an official STAC implementation. Synthetic network sends, risk examples and Python timings do not establish licensed benchmark compliance. Cross-family rankings, the overall STAC score and the mismatched competitive superiority comparison are withdrawn. Legacy paths/functions remain for compatibility and emitted names identify synthetic examples.
