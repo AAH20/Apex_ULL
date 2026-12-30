@@ -123,7 +123,8 @@ def main(argv=None):
         'nic': 'not used',
         'affinity': 'not pinned' if args.cpu is None else 'requested cpu %d' % args.cpu,
         'power_policy': 'not controlled',
-        'timer_overhead_ns': data['timer_overhead_ns'],
+        'timer_overhead_ns_p50': data['timer_overhead_ns'],
+        'timer_overhead_ns_mean': data['timer_overhead_mean_ns'],
     }
     throughput = {
         'elapsed_ns': data['elapsed_ns'],
@@ -145,6 +146,7 @@ def main(argv=None):
             'declared_resolution_ns': data['clock_resolution_ns'],
             'calibrated_uncertainty_ns': None,
             'read_overhead_ns_p50': data['timer_overhead_ns'],
+            'read_overhead_ns_mean': data['timer_overhead_mean_ns'],
         },
         'schedule.json': {
             'mode': 'closed_loop_sequential',
@@ -210,10 +212,10 @@ def main(argv=None):
     )
     metrics.append(
         {
-            'id': 'clock.read_overhead.p50',
-            'value': data['timer_overhead_ns'],
+            'id': 'clock.read_overhead.mean',
+            'value': data['timer_overhead_mean_ns'],
             'unit': 'ns',
-            'statistic': 'p50',
+            'statistic': 'mean',
             'population': 'two back-to-back clock reads with nothing between them',
             'direction': 'lower',
         }

@@ -283,22 +283,26 @@ int main(int argc, char **argv) {
     /* Timer overhead: two back-to-back clock reads with nothing between them. */
     const size_t oh_n = 10000;
     static uint64_t oh[10000];
+    uint64_t oh_sum = 0;
     for (size_t i = 0; i < oh_n; i++) {
         const uint64_t a = now_ns();
         const uint64_t b = now_ns();
         oh[i] = b - a;
+        oh_sum += oh[i];
     }
     qsort(oh, oh_n, sizeof(uint64_t), cmp_u64);
     const uint64_t timer_overhead_ns = oh[oh_n / 2];
+    const uint64_t timer_overhead_mean_ns = (oh_sum + oh_n / 2) / oh_n;
 
     volatile uint64_t keep = sink;
     (void)keep;
 
     printf("{\"elapsed_ns\":%" PRIu64 ",\"clock_name\":\"%s\","
            "\"clock_resolution_ns\":%" PRIu64 ",\"timer_overhead_ns\":%" PRIu64 ","
+           "\"timer_overhead_mean_ns\":%" PRIu64 ","
            "\"accepted_orders\":%" PRIu64 ",\"rejected_orders\":%" PRIu64 ",\"samples\":[",
-           elapsed, clock_name(), clock_resolution_ns(), timer_overhead_ns, accepted,
-           rejected);
+           elapsed, clock_name(), clock_resolution_ns(), timer_overhead_ns,
+           timer_overhead_mean_ns, accepted, rejected);
     for (uint64_t i = 0; i < count; i++) {
         printf("%s%" PRIu64, i ? "," : "", samples[i]);
     }
